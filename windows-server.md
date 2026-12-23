@@ -64,7 +64,7 @@ The `Unblock-File` and `Set-ExecutionPolicy` lines let this window run the downl
 
 This lets only administrators and the system change the folder (the task runs its files as SYSTEM; other users can still read and run them), writes `case-server.env` (readable by administrators and the system only), registers a scheduled task named `CaseServer` that runs `case-server serve` at startup, and starts it. Logs go to `case-server.log` in the same folder.
 
-- Change the address with `-Bind 127.0.0.1:7420` (for example) or the database with a new `-DatabaseUrl`. Running the script again replaces the task and the env file.
+- Change the address with `-Bind 127.0.0.1:7420` (for example) or the database with a new `-DatabaseUrl`. Running the script again replaces the task and keeps other settings in `case-server.env`.
 - Check it: `curl http://localhost:7420/v1/health`.
 - Stop and start: `Stop-ScheduledTask CaseServer`, `Start-ScheduledTask CaseServer`.
 - Remove the task: `.\install-server.ps1 -Uninstall`. The env file and the database stay.
